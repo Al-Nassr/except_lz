@@ -3,7 +3,7 @@ from excepts import CheckingDataSet
 
 
 def main():
-    file = CheckingDataSet('D:\учеба\!2 семестр\ОМП\lab5\\var4.csv')        #функция main, создал обьект класса с путем к файлу
+    file = CheckingDataSet('D:\прога\\var4.csv')        
     try:                        
         file.file_open_read()   
         file.structure_check()  
@@ -14,13 +14,13 @@ def main():
     except ValidationError as e:
         print(e)
     
-    try:                            #эта проверка отдельно, т.к. в задании лабы указано обработать все возможные ошибки датасета
+    try:                            
         file.columns_type_check()
 
     except ValidationError as e:
         print(e)
 
-    else:                           #если все проверки прошли успешно, то сообщаем об этом
+    else:                           
         print('Чтение датафрейма завершено успешно.')
 
 
